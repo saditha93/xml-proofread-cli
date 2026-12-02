@@ -269,7 +269,7 @@ def _inject_segment(seg, error_tag: str, spans: list[tuple[int, int, IssueLike]]
         el = _make_error(parent, error_tag, issue, text[s:e])
         nxt = spans[i + 1][0] if i + 1 < len(spans) else len(text)
         el.tail = text[e:nxt] or None
-        parent.insert(pos + i, el)  # moves it from the end to its place
+        parent.insert(pos + i, el)
     setattr(node, attr, text[: spans[0][0]] or None)
 
 
