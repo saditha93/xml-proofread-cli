@@ -294,7 +294,7 @@ class Proofreader:
     async def _single(self, para: tuple[int, str]) -> dict[int, list[Issue]]:
         try:
             return {k: v for k, v in (await self._call([para])).items() if k == para[0]}
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             self.usage.failed_requests += 1
             log.error("paragraph %d failed (%s: %s); left unchanged", para[0], type(e).__name__, e)
             return {}
